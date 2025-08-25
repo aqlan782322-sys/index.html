@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)https://cdpn.io/cpe/boomboom/index.html?key=index.html-b5b12b4b-9ef5-738f-a71f-8777f6bca30e -->
+<html lang="en" class="" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="shortcut icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico">
+  <link rel="mask-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111">
+  <link rel="canonical" href="https://codepen.io/pen/">
+
+  
+  
+
+  <style id="INLINE_PEN_STYLESHEET_ID">
+    body {
+  font-family: "Tahoma", sans-serif;
+  direction: rtl;
+  text-align: center;
+  background: #f0f4f8;
+  margin: 0;
+  padding: 20px;
+}
+
+header {
+  margin-bottom: 20px;
+  background: linear-gradient(90deg,#3498db,#2980b9);
+  color: #fff;
+  padding: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.logo { width: 80px; margin: 10px auto; display:block; }
+
+.card {
+  background: #fff;
+  padding: 20px;
+  margin: 15px auto;
+  width: 90%;
+  max-width: 800px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  margin: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+button:hover { background: #2980b9; }
+
+.hidden { display: none; }
+
+input, select {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table, th, td { border: 1px solid #ddd; }
+
+th, td { padding: 10px; font-size: 14px; }
+
+th { background: #3498db; color: #fff; }
+
+.actions button { margin: 2px; }
+.actions .delete { background: #e74c3c; }
+.actions .delete:hover { background: #c0392b; }
+
+@media print {
+  .actions, #controls { display: none !important; }
+  footer { position: fixed; bottom: 0; }
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #555;
+}
+
+  </style>
+
+  
+<script src="./stopExecutionOnTimeout-2c7831bb44f98c1391d6a4ffda0e1fd302503391ca806e7fcc7b9b87197aec26.js.تنزيل"></script>
+<script src="./iframeConsoleRunner-6d8bf8b4b479137260842506acbb12717dace0823c023e08b96360e60b0840d9.js.تنزيل"></script>
+<script src="./iframeRefreshCSS-44fe83e49b63affec96918c9af88c0d80b209a862cf87ac46bc933074b8c557d.js.تنزيل"></script>
+<script src="./iframeRuntimeErrors-4f205f2c14e769b448bcf477de2938c681660d5038bc464e3700256713ebe261.js.تنزيل"></script>
+</head>
+
+<body>
+  
+
+
+  
+  <title>نظام أمين المخازن - مصمم: محمد عقلان</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./all.min.css">
+
+
+
+  <header>
+    <h1>مرحباً بكم في نظام أمين المخازن</h1>
+    <img src="./logo.png" alt="شعار الشركة" class="logo">
+    <h2>شركة النجاح للتقنية</h2>
+  </header>
+
+  <div id="controls" class="card">
+    <button onclick="showClientList()"><i class="fa-solid fa-user"></i> قائمة العملاء</button>
+    <button onclick="showAddClientForm()"><i class="fa-solid fa-user-plus"></i> إضافة عميل جديد</button>
+    <button onclick="showProductList()"><i class="fa-solid fa-boxes-stacked"></i> قائمة المواد</button>
+    <button onclick="showAddProductForm()"><i class="fa-solid fa-plus-square"></i> إضافة مادة جديدة</button>
+  </div>
+
+  <!-- إضافة عميل -->
+  <div id="addClientForm" class="hidden card">
+    <h3>إضافة عميل جديد</h3>
+    <form id="clientForm">
+      <input type="text" id="clientName" placeholder="اسم العميل" required=""><br><br>
+      <input type="text" id="clientPhone" placeholder="رقم الهاتف" required=""><br><br>
+      <button type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ العميل</button>
+    </form>
+  </div>
+
+  <!-- قائمة العملاء -->
+  <div id="clientList" class="hidden card">
+    <h3>قائمة العملاء</h3>
+    <button onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة العملاء</button>
+    <table>
+      <thead>
+        <tr>
+          <th>اسم العميل</th>
+          <th>رقم الهاتف</th>
+          <th class="actions">إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="clientTable"></tbody>
+    </table>
+  </div>
+
+  <!-- إضافة مادة -->
+  <div id="addProductForm" class="hidden card">
+    <h3>إضافة مادة جديدة</h3>
+    <form id="productForm">
+      <input type="text" id="productName" placeholder="اسم المادة" required=""><br><br>
+
+      <select id="productType" required="" onchange="toggleSize()">
+        <option value="">اختر النوع</option>
+        <option value="غذائية">غذائية</option>
+        <option value="استهلاكية">استهلاكية</option>
+      </select><br><br>
+
+      <div id="sizeDiv" style="display:none;">
+        <label>الحجم:</label><br>
+        <select id="productSize">
+          <option value="كبير">كبير</option>
+          <option value="وسط">وسط</option>
+          <option value="صغير">صغير</option>
+        </select><br><br>
+      </div>
+
+      <input type="number" id="productQuantity" placeholder="الكمية" required=""><br><br>
+      <input type="date" id="productDate" placeholder="تاريخ الصلاحية/الشراء" required=""><br><br>
+      <button type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ المادة</button>
+    </form>
+  </div>
+
+  <!-- قائمة المواد -->
+  <div id="productList" class="hidden card">
+    <h3>قائمة المواد</h3>
+    <button onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة المواد</button>
+    <table>
+      <thead>
+        <tr>
+          <th>اسم المادة</th>
+          <th>النوع</th>
+          <th>الحجم</th>
+          <th>الكمية</th>
+          <th>التاريخ</th>
+          <th class="actions">إجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="productTable"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>مصمم ومبرمج هذا النظام: محمد عقلان</p>
+  </footer>
+
+  <script src="./script.js.تنزيل"></script>
+
+
+
+  
+  <script src="./pen.js.تنزيل" crossorigin=""></script>
+
+
+</body></html>
